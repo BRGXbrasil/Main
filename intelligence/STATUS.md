@@ -42,3 +42,6 @@ Classificações são preliminares, baseadas no inventário de pastas e código 
 
 ## Critério para nova release
 Executar suite oficial no ambiente do próprio repositório, registrar resultados com dados E.Lab autorizados e anonimizados, verificar autorização por perfil no Supabase, conferir divergências reais AVEC, habilitar integrações apenas após segurança e aprovação. Preservar release anterior e rastrear reversão.
+
+## Verificação adicional de fonte operacional (30/11/2026)
+Leitura agregada e somente consulta à tabela `public.elab_ops_stock_reference`: 1.080 linhas, 564 com saldo e saída de 30 dias, 200 marcadas para revisão de saídas, 8 ambíguas e 5 com saída maior que saldo. Referências de saldo em 14/11/2026 e de movimentação até 13/11/2026. Estes indicadores não constituem pedido; a fonte deve ser atualizada antes de produção. Dados individuais dos clientes não foram copiados para o código.
