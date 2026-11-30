@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {analyzeStock,reconcile,auditRows,conversionMetrics} from "../engine/core.mjs";
+test("30d demand outranks minimum stock",()=>assert.equal(analyzeStock([{code:"A",stock:1,outflow30:2,minimum:5}]).items[0].recommendedOrder,2));
+test("enough stock means no replenishment",()=>assert.equal(analyzeStock([{code:"A",stock:3,outflow30:2}]).items[0].recommendedOrder,0));
+test("deduct confirmed inbound",()=>assert.equal(analyzeStock([{code:"A",stock:1,outflow30:4,inbound:2}]).items[0].recommendedOrder,2));
+test("negative purchase impossible",()=>assert.equal(analyzeStock([{code:"A",stock:1,outflow30:4,inbound:8}]).items[0].recommendedOrder,0));
+test("arrival projection is visible",()=>assert.equal(analyzeStock([{code:"A",stock:1,outflow30:6}],{leadDays:10}).items[0].projectedAtArrival,-1));
+test("duplicate codes blocked",()=>assert.equal(analyzeStock([{code:"A",stock:1,outflow30:1},{code:"A",stock:1,outflow30:1}]).rejected.length,2));
+test("unknown consumption rejected",()=>assert.equal(analyzeStock([{code:"A",stock:1}]).items.length,0));
+test("reconciliation identifies differences",()=>{const x=reconcile([{code:"A",amount:100},{code:"B",amount:40}],[{code:"A",amount:95},{code:"C",amount:20}]);assert.equal(x.difference,25);assert.equal(x.differences.length,3)});
+test("duplicate keys invalidate reconciliation",()=>assert.equal(reconcile([{code:"A",amount:10},{code:"A",amount:10}],[]).valid,false));
+test("missing required field counted without deleting rows",()=>{const x=auditRows([{id:"A"},{id:"A"},{id:""}]);assert.equal(x.count,3);assert.equal(x.duplicates.length,1);assert.equal(x.missing.id,1)});
+test("count completed only from activation, without duplicated client",()=>assert.equal(conversionMetrics([{client:"1",origin:"activation",status:"completed"},{client:"1",origin:"activation",status:"completed"},{client:"2",origin:"organic",status:"completed"}],{opportunities:20}).rate,0.05));
+test("zero opportunities is not zero conversion",()=>assert.equal(conversionMetrics([],{opportunities:0}).rate,null));
