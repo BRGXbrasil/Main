@@ -14,3 +14,6 @@ https://firebase.google.com/docs/hosting/quickstart
 https://firebase.google.com/docs/hosting/test-preview-deploy
 https://firebase.google.com/docs/hosting/github-integration
 https://firebase.google.com/docs/hosting/usage-quotas-pricing
+
+## Validação repetível sem serviço pago
+Antes de qualquer deploy, executar `node validate.mjs` dentro de `hosting/`. O script não chama APIs nem publica conteúdo. Nesta sessão foram conferidas nove condições estáticas sobre os arquivos reais do GitHub, além da lista do diretório público contendo somente index.html. O script foi registrado e conferido por leitura; sua execução exata no Node e a validação visual em navegador ainda estão pendentes. O Firebase não estava instalado/conectado nesta sessão; nenhum projeto, cobrança, workflow ou deploy foi criado.
