@@ -27,3 +27,8 @@ Direct AVEC API retrieval, ChatGPT-native auto-installation of these skills, Mon
 
 ## BRGX current direction (2026-12-03)
 Read `strategy/README.md` first. Only three commercial products: `products/classe` (12-lesson online course), `products/propositivo` (diagnosis and action plan), `products/plano-a` (continuous development). Intelligence is internal and transversal, never a separate product. Use `commercial/README.md` for offers and qualification. Earlier E.Lab-specific rules and tests are historical, not default policies for new clients. No client records or credentials in GitHub. Do not launch new automated jobs or publish commercial offers without explicit authorization.
+
+## Ferramentas externas em tarefas BRGX
+Em tarefas BRGX neste checkout, consulte [o guia de integrações](intelligence/integrations/README.md) quando a solicitação envolver pesquisa e coleta autorizadas (Apify), revisão de texto (Humanizer), produção de vídeo (HyperFrames), Google Workspace (CLI), engenharia de software (Agent Skills) ou testes de interface (Playwright CLI). Escolha só a ferramenta relevante. Antes de dizer que ela está disponível, confira sua instalação e permissões no ambiente em uso; um submódulo no GitHub não é uma instalação.
+
+Não carregue credenciais, não amplie escopos, não acione serviços pagos ou tarefas em segundo plano só por encontrar este guia. Não use as ferramentas em E.Lab ou Pessoal com base nesta regra. Se o ambiente não tiver a ferramenta, informe a limitação e use um recurso equivalente já autorizado quando ele atender ao pedido.
