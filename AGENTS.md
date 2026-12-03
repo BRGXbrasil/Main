@@ -1,6 +1,6 @@
 # BRGX Intelligence: operating instructions for coding agents
 
-Read `intelligence/README.md` before changing anything. The library belongs to BRGX and the Propositivo method. E.Lab is a client; Pessoal is separate. Do not transfer records across those contexts.
+Read `intelligence/README.md` before changing anything. The library belongs to BRGX and the Propositivo method. E.Lab is a closed historical client project; Pessoal is separate. Do not access or modify E.Lab operations without new explicit authorization. Do not transfer records across those contexts.
 
 ## Coordination
 Chico coordinates specialized responsibilities. Use the ten already documented roles; do not create a new agent to duplicate an existing one. Load only the relevant `intelligence/skills/<name>/SKILL.md`. Existing technical references live at `BRGXbrasil/principal/.claude/skills` and are not automatically trusted or imported.
@@ -24,3 +24,6 @@ The connected active Supabase project currently stores E.Lab operations. Its sep
 
 ## Not yet automated
 Direct AVEC API retrieval, ChatGPT-native auto-installation of these skills, Monday task synchronization, live operations and continuous unattended execution. Do not claim those are active.
+
+## BRGX current direction (2026-12-03)
+Read `strategy/README.md` first. Only three commercial products: `products/classe` (12-lesson online course), `products/propositivo` (diagnosis and action plan), `products/plano-a` (continuous development). Intelligence is internal and transversal, never a separate product. Use `commercial/README.md` for offers and qualification. Earlier E.Lab-specific rules and tests are historical, not default policies for new clients. No client records or credentials in GitHub. Do not launch new automated jobs or publish commercial offers without explicit authorization.
