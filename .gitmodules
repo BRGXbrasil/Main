@@ -1,0 +1,29 @@
+[submodule "apify-mcp-server"]
+	path = intelligence/integrations/upstream/apify-mcp-server
+	url = https://github.com/apify/apify-mcp-server.git
+	update = checkout
+
+[submodule "humanizer"]
+	path = intelligence/integrations/upstream/humanizer
+	url = https://github.com/blader/humanizer.git
+	update = checkout
+
+[submodule "hyperframes"]
+	path = intelligence/integrations/upstream/hyperframes
+	url = https://github.com/heygen-com/hyperframes.git
+	update = checkout
+
+[submodule "googleworkspace-cli"]
+	path = intelligence/integrations/upstream/googleworkspace-cli
+	url = https://github.com/googleworkspace/cli.git
+	update = checkout
+
+[submodule "agent-skills"]
+	path = intelligence/integrations/upstream/agent-skills
+	url = https://github.com/addyosmani/agent-skills.git
+	update = checkout
+
+[submodule "playwright-cli"]
+	path = intelligence/integrations/upstream/playwright-cli
+	url = https://github.com/microsoft/playwright-cli.git
+	update = checkout
