@@ -1,0 +1,96 @@
+name: BRGX - preparar e publicar site
+on:
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: "Validar, publicar previa ou publicar producao (somente apos aprovar previa)"
+        required: true
+        default: validar
+        type: choice
+        options:
+          - validar
+          - revisao
+          - live
+permissions:
+  contents: read
+concurrency:
+  group: brgx-hosting
+  cancel-in-progress: false
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar midias verificadas sem API gh
+        working-directory: hosting
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          git init -q "$tmp"
+          git -C "$tmp" fetch --depth=1 https://github.com/BRGXbrasil/site.git 147d15fa2ebefa2d4f9798c6e4a026fabcd95cdf
+          mkdir -p public/assets
+          node -e 'for(const f of require("./assets-manifest.json").files) console.log(f.name,f.sha)' > "$tmp/manifest.txt"
+          while read -r name sha; do
+            git -C "$tmp" show "FETCH_HEAD:assets/$name" > "$tmp/$name"
+            test "$(git hash-object "$tmp/$name")" = "$sha"
+            cp "$tmp/$name" "public/assets/$name"
+            echo "OK: $name"
+          done < "$tmp/manifest.txt"
+      - name: Capturar demonstracao isolada do Hub
+        working-directory: hosting
+        run: bash capture-hub.sh
+      - name: Validar todos os arquivos
+        working-directory: hosting
+        run: node validate.mjs
+      - name: Salvar pacote validado
+        uses: actions/upload-artifact@v4
+        with:
+          name: brgx-site-validado
+          path: |
+            hosting/public
+            hosting/firebase.json
+          if-no-files-found: error
+          retention-days: 3
+  publicar:
+    needs: preparar
+    if: inputs.destino != 'validar' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: brgx-site-validado
+          path: hosting
+      - name: Conferir pacote
+        run: test -f hosting/public/index.html && test -f hosting/firebase.json && test "$(find hosting/public/assets -maxdepth 1 -type f | wc -l)" -eq 17
+      - name: Publicar apenas Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BRGX_BRASIL }}
+          projectId: brgx-brasil
+          entryPoint: hosting
+          channelId: ${{ inputs.destino }}
+          expires: 7d
+      - name: Conferir HTML de producao
+        if: inputs.destino == 'live'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for tentativa in 1 2 3 4 5; do
+            if curl -fsS "https://brgx-brasil.web.app/?v=$(date +%s)" -o /tmp/brgx-live.html && cmp -s hosting/public/index.html /tmp/brgx-live.html; then
+              echo "HTML publicado corresponde ao pacote validado."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Nao foi possivel confirmar o HTML publicado."
+          exit 1
