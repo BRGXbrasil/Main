@@ -28,8 +28,8 @@ const path=require('path');
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.BRGX_BROWSER_BIN?{executablePath:process.env.BRGX_BROWSER_BIN}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
- const views=['panel','commercial','presence','queue','inventory','results','clients','procedures','imports'];
- const names=['Painel','Comercial','Presença','Lista da Vez','Estoque','Indicadores','Meu Perfil','Procedimentos','Central AVEC'];
+ const views=['panel','commercial','presence','queue','inventory','results','clients','procedures','routines'];
+ const names=['Painel','Comercial','Presença','Lista da Vez','Estoque','Indicadores','Meu Perfil','Procedimentos','Rotinas'];
  const out=process.argv[2];fs.mkdirSync(out,{recursive:true});
  for(let i=0;i<views.length;i++){
    const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,locale:'pt-BR',timezoneId:'America/Sao_Paulo',serviceWorkers:'block'});

@@ -8,7 +8,7 @@ const pub=path.join(base,'public');
 const html=fs.readFileSync(path.join(pub,'index.html'),'utf8');
 const config=JSON.parse(fs.readFileSync(path.join(base,'firebase.json'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(base,'assets-manifest.json'),'utf8'));
-const screenshots=['panel','commercial','presence','queue','inventory','results','clients','procedures','imports'].map(x=>'hub-'+x+'.png');
+const screenshots=['panel','commercial','presence','queue','inventory','results','clients','procedures','routines'].map(x=>'hub-'+x+'.png');
 const expected=[...manifest.files.map(x=>x.name),...screenshots].sort();
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
