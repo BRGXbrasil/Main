@@ -6,14 +6,27 @@ trap 'rm -rf "$tmp"' EXIT
 git clone --quiet --depth 1 https://github.com/BRGXbrasil/app.git "$tmp/demo"
 git -C "$tmp/demo" hash-object index.html | grep -qx '7b597d69c0fa1f9a2267cf28a23a2107a9735612' || { echo 'A versão da demo mudou; revise o código antes de capturar.'; exit 1; }
 cd "$tmp"
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+export PLAYWRIGHT_SKIP_BROWSER_GC=1
+export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
 npm install --no-audit --no-fund --silent playwright@1.56.1
-npx playwright install chromium
+browser_bin="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+if [ -z "$browser_bin" ]; then
+  browser_bin="$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome -o -name chrome-headless-shell -o -name headless_shell \) -executable 2>/dev/null | head -n 1 || true)"
+fi
+if [ -n "$browser_bin" ] && "$browser_bin" --version >/dev/null 2>&1; then
+  export BRGX_BROWSER_BIN="$browser_bin"
+  echo "Reutilizando navegador: $BRGX_BROWSER_BIN"
+else
+  echo "Instalando apenas o navegador headless, sem Chromium completo."
+  timeout 240s npx playwright install chromium --only-shell
+fi
 cat > capture.cjs <<'JS'
 const { chromium }=require('playwright');
 const fs=require('fs');
 const path=require('path');
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,...(process.env.BRGX_BROWSER_BIN?{executablePath:process.env.BRGX_BROWSER_BIN}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
  const views=['panel','commercial','presence','queue','inventory','results','clients','procedures','imports'];
  const names=['Painel','Comercial','Presença','Lista da Vez','Estoque','Indicadores','Meu Perfil','Procedimentos','Central AVEC'];
