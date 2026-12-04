@@ -1,19 +1,18 @@
-# BRGX | Firebase Hosting — preparação
-03/12/2026. Site institucional estático de pré-lançamento, isolado do acervo privado. O site anterior BRGXbrasil/site permanece intacto. Não há checkout ativo nem publicação Firebase confirmada. O número comercial usado no WhatsApp foi reaproveitado do site anterior; validar titularidade e funcionamento antes de publicar. Design editorial independente, sem imagens ou depoimentos de clientes. Preços não publicados até validação. Não representa o Hub de gestão nem expõe Intelligence.
-## Implantação de baixo custo
-1. Autorizar Firebase na conta Google principal. Reutilizar projeto BRGX se existente e seguro; caso contrário, criar projeto exclusivo Spark (não habilitar Blaze, Analytics, Cloud Run ou faturamento automaticamente).
-2. Usar Firebase Hosting clássico, não App Hosting. Configuração em hosting/firebase.json; apenas hosting/public será publicado.
-3. Com Firebase CLI instalado e autenticado em ambiente confiável, entrar em hosting/ e executar `firebase hosting:channel:deploy revisao --expires 7d --project ID_REAL`. A URL de revisão pode ser pública para quem a possui; nunca incluir dados privados.
-4. Conferir mobile, navegação, três ofertas, contato, ausência de conteúdo interno, HTTPS e consumo.
-5. Após aprovação da revisão, executar `firebase deploy --only hosting --project ID_REAL`. Não desligar a hospedagem antiga até validar a nova.
-6. Integrar GitHub somente depois da publicação validada. Usar fluxo oficial Firebase, permissões mínimas e credenciais guardadas em secrets; nunca em arquivos ou chat. Não ativar implantação automática sem autorização.
-## Proteção de ativos
-Main privado, conteúdo público limitado ao diretório public. Intelligence, produtos internos, documentos, submódulos e quaisquer dados de cliente ficam fora da publicação. Supabase separado para novos clientes somente quando necessário e com RLS/testes de isolamento; não reutilizar E.Lab. Nenhuma nova automação recorrente ou plano pago. Hotmart será configurada quando gravações e condições de venda estiverem prontas.
-## Fontes oficiais
-https://firebase.google.com/docs/hosting/quickstart
-https://firebase.google.com/docs/hosting/test-preview-deploy
-https://firebase.google.com/docs/hosting/github-integration
-https://firebase.google.com/docs/hosting/usage-quotas-pricing
+# BRGX — site institucional unificado
+2026-12-04. Nova versão do site: três ofertas oficiais, 12 aulas, método, trajetória profissional, acervo institucional e demonstração BRGX Hub. Preserva os sites antigos; não republica dados de clientes. Fonte de mídia: BRGXbrasil/site, commit 147d15fa2ebefa2d4f9798c6e4a026fabcd95cdf, oito arquivos autorizados para reaproveitamento pelo proprietário; confirmar direitos de republicação e contato antes de produção. Não afirma que fotos sejam registros documentais autênticos nem que referências profissionais sejam clientes atuais.
 
-## Validação repetível sem serviço pago
-Antes de qualquer deploy, executar `node validate.mjs` dentro de `hosting/`. O script não chama APIs nem publica conteúdo. Nesta sessão foram conferidas nove condições estáticas sobre os arquivos reais do GitHub, além da lista do diretório público contendo somente index.html. O script foi registrado e conferido por leitura; sua execução exata no Node e a validação visual em navegador ainda estão pendentes. O Firebase não estava instalado/conectado nesta sessão; nenhum projeto, cobrança, workflow ou deploy foi criado.
+## Publicação de revisão
+No Cloud Shell autenticado, baixe o diretório hosting do Main, entre nele e execute:
+
+```bash
+bash prepare-assets.sh && node validate.mjs && firebase hosting:channel:deploy revisao --expires 7d --project brgx-brasil
+```
+O script baixa somente os oito arquivos permitidos do commit fixo, confere o hash Git e os copia para public/assets. A validação impede publicar arquivos fora da lista. Somente public/ é hospedado. Vídeo sob demanda, sem reprodução automática. Nenhuma chave, dados de cliente ou propriedade intelectual interna deve ser publicada. O deploy definitivo, após conferência visual, direitos de mídia e links, é `firebase deploy --only hosting --project brgx-brasil`.
+
+## Hub e segurança
+BRGXbrasil/app se declara demonstração fictícia em seu README e interface. O repositório hub contém referências legadas de operação; não publicar seu link como acesso comercial enquanto a segregação e autenticação não forem homologadas. O acesso de clientes é encaminhado por WhatsApp. A leitura estática não certifica a segurança nem a disponibilidade do app.
+
+## Estado confirmado
+Repositório Main retornou private=false em 04/12/2026; restaurar privacidade pelo proprietário após verificar dependências de GitHub Pages. Nenhuma mudança de visibilidade nesta sessão. Nenhum deploy Firebase, faturamento, alteração de Supabase ou sistema legado executado. Verificações estáticas do HTML e configuração: 13/13 aprovadas. Teste exato Node, integridade binária baixada, browser, vídeo, contato e link da demo pendentes na revisão. O código de validação deve ser executado antes do deploy.
+
+Documentação: https://firebase.google.com/docs/hosting/test-preview-deploy
