@@ -1,6 +1,8 @@
 # BRGX — site institucional unificado
 2026-12-04. Nova versão do site: três ofertas oficiais, 12 aulas, método, trajetória profissional, acervo institucional e demonstração BRGX Hub. Preserva os sites antigos; não republica dados de clientes. Fonte de mídia: BRGXbrasil/site, commit 147d15fa2ebefa2d4f9798c6e4a026fabcd95cdf, oito arquivos autorizados para reaproveitamento pelo proprietário; confirmar direitos de republicação e contato antes de produção. Não afirma que fotos sejam registros documentais autênticos nem que referências profissionais sejam clientes atuais.
 
+[Site oficial da BRGX](https://brgx-brasil.web.app/?v=a8396502)
+
 ## Publicação de revisão
 No Cloud Shell autenticado, baixe o diretório hosting do Main, entre nele e execute:
 

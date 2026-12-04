@@ -14,9 +14,9 @@ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
 const links=[...html.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
 const assets=[...html.matchAll(/(?:src|poster)="assets\/([^"]+)"/g)].map(m=>m[1]);
-const allowedHosts=['wa.me','brgxbrasil.github.io','www.instagram.com','www.tiktok.com'];
+const allowedHosts=['brgx-brasil.web.app','wa.me','brgxbrasil.github.io','www.instagram.com','www.tiktok.com'];
 const checks={
-  products:['BRGX Classe','BRGX ProPositivo','BRGX Plano A'].every(s=>html.includes(s)),
+  products:['Classe','Diagnóstico ProPositivo','Plano A'].every(s=>html.includes(`<h3>${s}</h3>`)),
   twelveLessons: (html.match(/<article class="card" id="classe">([\s\S]*?)<\/article>/)?.[1].match(/<ol>([\s\S]*?)<\/ol>/)?.[1].match(/<li>/g)||[]).length===12,
   uniqueIds: ids.length===new Set(ids).size,
   anchorTargets: anchors.every(a=>ids.includes(a)),

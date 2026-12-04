@@ -1,4 +1,4 @@
-# BRGX Classe — Direção de Negócios de Beleza
+# Classe — Direção de Negócios de Beleza
 
 Versão editorial de 04/12/2026. Doze aulas em sequência única; aplicação em 90 dias. Preço de teste R$ 997; sem consultoria individual inclusa.
 
