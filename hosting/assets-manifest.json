@@ -1,0 +1,38 @@
+{
+  "source": "BRGXbrasil/site",
+  "ref": "147d15fa2ebefa2d4f9798c6e4a026fabcd95cdf",
+  "files": [
+    {
+      "name": "diego-planejamento-mesa.jpg",
+      "sha": "5f9966d9c2637a9a4bd4060989d212f192350cb7"
+    },
+    {
+      "name": "diego-plano-acao-mesa.jpg",
+      "sha": "8b0d94e456638fc83510b93bb87ce01b7b65add7"
+    },
+    {
+      "name": "logo-studio-w.png",
+      "sha": "5e6472b130efca85849c5f8e34b9809dd342c8b2"
+    },
+    {
+      "name": "logo-the-art-salon.png",
+      "sha": "65b794e771ce7c2b84ca7fcb8f2f567a573948bc"
+    },
+    {
+      "name": "logo-spa-d.png",
+      "sha": "d4ff5125b66f40ed6315960ad884dbdfbc87a4b2"
+    },
+    {
+      "name": "revista-viva-sa-studio-w-2014.jpg",
+      "sha": "6d564c7926291fce62dc32f3885391cd5d75df73"
+    },
+    {
+      "name": "video-inauguracao-studio-w-poster.jpg",
+      "sha": "2c19f03a626a652b25907d7627ccc588042ca794"
+    },
+    {
+      "name": "video-inauguracao-studio-w.mp4",
+      "sha": "e0fc0237621bda027fa11be9c9ce8816e17559e8"
+    }
+  ]
+}
