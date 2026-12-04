@@ -8,7 +8,8 @@ const pub=path.join(base,'public');
 const html=fs.readFileSync(path.join(pub,'index.html'),'utf8');
 const config=JSON.parse(fs.readFileSync(path.join(base,'firebase.json'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(base,'assets-manifest.json'),'utf8'));
-const expected=manifest.files.map(x=>x.name).sort();
+const screenshots=['panel','commercial','presence','queue','inventory','results','clients','procedures','imports'].map(x=>'hub-'+x+'.png');
+const expected=[...manifest.files.map(x=>x.name),...screenshots].sort();
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
 const links=[...html.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
@@ -30,6 +31,7 @@ const checks={
   assetReferences: JSON.stringify([...new Set(assets)].sort())===JSON.stringify(expected),
   rootAllowlist: JSON.stringify(fs.readdirSync(pub).sort())===JSON.stringify(['assets','index.html']),
   assetAllowlist: JSON.stringify(fs.readdirSync(path.join(pub,'assets')).sort())===JSON.stringify(expected),
+  screenshots: screenshots.every(name=>{const b=fs.readFileSync(path.join(pub,'assets',name));return b.length>1000&&b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&b.readUInt32BE(16)===1440&&b.readUInt32BE(20)===1000;}),
   assetIntegrity: manifest.files.every(({name,sha})=>{const b=fs.readFileSync(path.join(pub,'assets',name));return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')===sha;})
 };
 for(const [name,ok] of Object.entries(checks)){ console.log(name+': '+(ok?'OK':'FAIL')); assert.ok(ok,name); }
