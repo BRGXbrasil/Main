@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 git clone --quiet --depth 1 https://github.com/BRGXbrasil/app.git "$tmp/demo"
-git -C "$tmp/demo" hash-object index.html | grep -qx '7b597d69c0fa1f9a2267cf28a23a2107a9735612' || { echo 'A versão da demo mudou; revise o código antes de capturar.'; exit 1; }
+git -C "$tmp/demo" hash-object index.html | grep -qx 'a1ff59f57a1a5351330d52c44fdc1a62f7a29f56' || { echo 'A versão da demo mudou; revise o código antes de capturar.'; exit 1; }
 cd "$tmp"
 export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 export PLAYWRIGHT_SKIP_BROWSER_GC=1
