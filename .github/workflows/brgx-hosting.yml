@@ -71,7 +71,7 @@ jobs:
           name: brgx-site-validado
           path: hosting
       - name: Conferir pacote
-        run: test -f hosting/public/index.html && test -f hosting/firebase.json && test "$(find hosting/public/assets -maxdepth 1 -type f | wc -l)" -eq 17
+        run: test -f hosting/public/index.html && test -f hosting/firebase.json && test "$(find hosting/public/assets -maxdepth 1 -type f | wc -l)" -eq 19
       - name: Publicar apenas Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

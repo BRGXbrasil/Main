@@ -27,3 +27,7 @@ Documentação: https://firebase.google.com/docs/hosting/test-preview-deploy
 - [Central de Produtos e Operação no Google Drive](https://drive.google.com/drive/folders/1roimsyg6jVVL5HAVkEvcnMg9vAkKZDal) (acesso interno)
 
 Na prévia, confira a galeria em celular e computador, as nove áreas visíveis e o aviso junto ao botão da demonstração. Para reverter uma publicação, restaure a versão anterior no histórico de versões do Firebase Hosting.
+
+## Identidade visual
+
+A assinatura oficial é BRGX com X em cobre. A versão quadrada é o avatar para Instagram e TikTok. Os nomes das soluções são Classe, Diagnóstico ProPositivo e Plano A.

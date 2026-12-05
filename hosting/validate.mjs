@@ -9,11 +9,11 @@ const html=fs.readFileSync(path.join(pub,'index.html'),'utf8');
 const config=JSON.parse(fs.readFileSync(path.join(base,'firebase.json'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(base,'assets-manifest.json'),'utf8'));
 const screenshots=['panel','commercial','presence','queue','inventory','results','clients','procedures','routines'].map(x=>'hub-'+x+'.png');
-const expected=[...manifest.files.map(x=>x.name),...screenshots].sort();
+const expected=[...manifest.files.map(x=>x.name),...screenshots,'brgx-logo.png','brgx-avatar.png'].sort();
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
 const links=[...html.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
-const assets=[...html.matchAll(/(?:src|poster)="assets\/([^"]+)"/g)].map(m=>m[1]);
+const assets=[...html.matchAll(/(?:src|poster|href)="assets\/([^"]+)"/g)].map(m=>m[1]);
 const allowedHosts=['brgx-brasil.web.app','wa.me','brgxbrasil.github.io','www.instagram.com','www.tiktok.com'];
 const checks={
   products:['Classe','Diagnóstico ProPositivo','Plano A'].every(s=>html.includes(`<h3>${s}</h3>`)),
