@@ -13,7 +13,7 @@ const expected=[...manifest.files.map(x=>x.name),...screenshots,'brgx-logo.png',
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
 const links=[...html.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
-const assets=[...html.matchAll(/(?:src|poster|href)="assets\/([^"]+)"/g)].map(m=>m[1]);
+const assets=[...html.matchAll(/(?:src|poster|href)="assets\/([^"]+)"/g)].map(m=>m[1].split('?')[0]);
 const allowedHosts=['brgx-brasil.web.app','wa.me','brgxbrasil.github.io','www.instagram.com','www.tiktok.com'];
 const checks={
   products:['Classe','Diagnóstico ProPositivo','Plano A'].every(s=>html.includes(`<h3>${s}</h3>`)),
